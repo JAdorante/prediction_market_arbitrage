@@ -1,0 +1,833 @@
+{"timestamp": "2025-11-11T14:19:46.566374+00:00Z", "level": "INFO", "logger_name": "main", "message": "============================================================"}
+{"timestamp": "2025-11-11T14:19:46.568380+00:00Z", "level": "INFO", "logger_name": "main", "message": "Prediction Market Arbitrage System"}
+{"timestamp": "2025-11-11T14:19:46.568380+00:00Z", "level": "INFO", "logger_name": "main", "message": "============================================================"}
+{"timestamp": "2025-11-11T14:19:46.568380+00:00Z", "level": "INFO", "logger_name": "main", "message": "Config file: config.yaml"}
+{"timestamp": "2025-11-11T14:19:46.569380+00:00Z", "level": "INFO", "logger_name": "main", "message": "Paper trade mode: True"}
+{"timestamp": "2025-11-11T14:19:46.570380+00:00Z", "level": "INFO", "logger_name": "main", "message": "Auto-execute: True"}
+{"timestamp": "2025-11-11T14:19:46.570380+00:00Z", "level": "INFO", "logger_name": "main", "message": "Web port: 8080"}
+{"timestamp": "2025-11-11T14:19:46.570962+00:00Z", "level": "INFO", "logger_name": "main", "message": "Log level: INFO"}
+{"timestamp": "2025-11-11T14:19:46.570962+00:00Z", "level": "INFO", "logger_name": "main", "message": "============================================================"}
+{"timestamp": "2025-11-11T14:19:46.570962+00:00Z", "level": "INFO", "logger_name": "main", "message": "Configuration loaded successfully"}
+{"timestamp": "2025-11-11T14:19:46.570962+00:00Z", "level": "INFO", "logger_name": "main", "message": "Arbitrage system initialized"}
+{"timestamp": "2025-11-11T14:19:46.570962+00:00Z", "level": "INFO", "logger_name": "main", "message": "Signal handlers not available on this platform (Windows)"}
+{"timestamp": "2025-11-11T14:19:46.571974+00:00Z", "level": "INFO", "logger_name": "main", "message": "Initializing services..."}
+{"timestamp": "2025-11-11T14:19:46.571974+00:00Z", "level": "INFO", "logger_name": "main", "message": "Setting up database..."}
+{"timestamp": "2025-11-11T14:19:46.572974+00:00Z", "level": "INFO", "logger_name": "database", "message": "Database service initialized (path: data\\arbitrage.db)"}
+{"timestamp": "2025-11-11T14:19:46.582776+00:00Z", "level": "INFO", "logger_name": "database", "message": "Database connected"}
+{"timestamp": "2025-11-11T14:19:46.582776+00:00Z", "level": "INFO", "logger_name": "database", "message": "Initializing database schema"}
+{"timestamp": "2025-11-11T14:19:46.589784+00:00Z", "level": "INFO", "logger_name": "database", "message": "Database schema initialized"}
+{"timestamp": "2025-11-11T14:19:46.589784+00:00Z", "level": "INFO", "logger_name": "main", "message": "Starting ingestion services..."}
+{"timestamp": "2025-11-11T14:19:46.589784+00:00Z", "level": "INFO", "logger_name": "main", "message": "Using market poll interval: 5s"}
+{"timestamp": "2025-11-11T14:19:46.590787+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Starting Polymarket ingestion service"}
+{"timestamp": "2025-11-11T14:19:46.590787+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:19:47.380605+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:19:47.380605+00:00Z", "level": "ERROR", "logger_name": "polymarket.service", "message": "No token IDs extracted from 20 markets. Failed extractions: 20"}
+{"timestamp": "2025-11-11T14:19:47.380605+00:00Z", "level": "ERROR", "logger_name": "polymarket.service", "message": "  Sample failed extraction - Market: 502517 | Title: ARCH Will the match be a draw? | Metadata keys: ['id', 'question', 'conditionId', 'slug', 'resolutionSource', 'endDate', 'startDate', 'image', 'icon', 'description', 'outcomes', 'active', 'closed', 'marketMakerAddress', 'createdAt', 'updatedAt', 'new', 'featured', 'submitted_by', 'archived', 'restricted', 'groupItemTitle', 'groupItemThreshold', 'enableOrderBook', 'orderPriceMinTickSize', 'orderMinSize', 'startDateIso', 'volume1wk', 'volume1mo', 'volume1yr', 'umaBond', 'umaReward', 'volume24hrAmm', 'volume1wkAmm', 'volume1moAmm', 'volume1yrAmm', 'volume24hrClob', 'volume1wkClob', 'volume1moClob', 'volume1yrClob', 'volumeAmm', 'volumeClob', 'liquidityAmm', 'liquidityClob', 'negRisk', 'events', 'ready', 'funded', 'cyom', 'competitive', 'pagerDutyNotificationEnabled', 'approved', 'rewardsMinSize', 'rewardsMaxSpread', 'spread', 'oneDayPriceChange', 'oneHourPriceChange', 'oneWeekPriceChange', 'oneMonthPriceChange', 'oneYearPriceChange', 'lastTradePrice', 'bestBid', 'bestAsk', 'clearBookOnStart', 'manualActivation', 'negRiskOther', 'umaResolutionStatuses', 'pendingDeployment', 'deploying', 'rfqEnabled', 'holdingRewardsEnabled', 'feesEnabled']"}
+{"timestamp": "2025-11-11T14:19:47.382611+00:00Z", "level": "ERROR", "logger_name": "polymarket.service", "message": "  Sample failed extraction - Market: 516706 | Title: Fed rate hike in 2025? | Metadata keys: ['id', 'question', 'conditionId', 'slug', 'resolutionSource', 'endDate', 'liquidity', 'startDate', 'image', 'icon', 'description', 'outcomes', 'outcomePrices', 'volume', 'active', 'closed', 'marketMakerAddress', 'createdAt', 'updatedAt', 'new', 'featured', 'submitted_by', 'archived', 'resolvedBy', 'restricted', 'groupItemTitle', 'groupItemThreshold', 'questionID', 'enableOrderBook', 'orderPriceMinTickSize', 'orderMinSize', 'volumeNum', 'liquidityNum', 'endDateIso', 'startDateIso', 'hasReviewedDates', 'volume24hr', 'volume1wk', 'volume1mo', 'volume1yr', 'clobTokenIds', 'umaBond', 'umaReward', 'volume24hrClob', 'volume1wkClob', 'volume1moClob', 'volume1yrClob', 'volumeClob', 'liquidityClob', 'acceptingOrders', 'negRisk', 'events', 'ready', 'funded', 'acceptingOrdersTimestamp', 'cyom', 'competitive', 'pagerDutyNotificationEnabled', 'approved', 'rewardsMinSize', 'rewardsMaxSpread', 'spread', 'oneDayPriceChange', 'oneWeekPriceChange', 'oneMonthPriceChange', 'lastTradePrice', 'bestBid', 'bestAsk', 'automaticallyActive', 'clearBookOnStart', 'manualActivation', 'negRiskOther', 'umaResolutionStatuses', 'pendingDeployment', 'deploying', 'rfqEnabled', 'holdingRewardsEnabled', 'feesEnabled']"}
+{"timestamp": "2025-11-11T14:19:47.382611+00:00Z", "level": "ERROR", "logger_name": "polymarket.service", "message": "  Sample failed extraction - Market: 516710 | Title: US recession in 2025? | Metadata keys: ['id', 'question', 'conditionId', 'slug', 'resolutionSource', 'endDate', 'liquidity', 'startDate', 'image', 'icon', 'description', 'outcomes', 'outcomePrices', 'volume', 'active', 'closed', 'marketMakerAddress', 'createdAt', 'updatedAt', 'new', 'featured', 'submitted_by', 'archived', 'resolvedBy', 'restricted', 'groupItemTitle', 'groupItemThreshold', 'questionID', 'enableOrderBook', 'orderPriceMinTickSize', 'orderMinSize', 'volumeNum', 'liquidityNum', 'endDateIso', 'startDateIso', 'hasReviewedDates', 'volume24hr', 'volume1wk', 'volume1mo', 'volume1yr', 'clobTokenIds', 'umaBond', 'umaReward', 'volume24hrClob', 'volume1wkClob', 'volume1moClob', 'volume1yrClob', 'volumeClob', 'liquidityClob', 'acceptingOrders', 'negRisk', 'events', 'ready', 'funded', 'acceptingOrdersTimestamp', 'cyom', 'competitive', 'pagerDutyNotificationEnabled', 'approved', 'clobRewards', 'rewardsMinSize', 'rewardsMaxSpread', 'spread', 'oneDayPriceChange', 'oneWeekPriceChange', 'oneMonthPriceChange', 'lastTradePrice', 'bestBid', 'bestAsk', 'automaticallyActive', 'clearBookOnStart', 'manualActivation', 'negRiskOther', 'umaResolutionStatuses', 'pendingDeployment', 'deploying', 'rfqEnabled', 'holdingRewardsEnabled', 'feesEnabled']"}
+{"timestamp": "2025-11-11T14:19:47.384118+00:00Z", "level": "WARNING", "logger_name": "polymarket.service", "message": "Order book ingestion will be unavailable without token IDs"}
+{"timestamp": "2025-11-11T14:19:47.384118+00:00Z", "level": "INFO", "logger_name": "polymarket.websocket", "message": "Connecting to WebSocket at wss://ws-subscriptions-clob.polymarket.com/ws"}
+{"timestamp": "2025-11-11T14:19:47.608260+00:00Z", "level": "WARNING", "logger_name": "polymarket.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 404, retrying in 1.0s (attempt 1/3)"}
+{"timestamp": "2025-11-11T14:19:48.620959+00:00Z", "level": "INFO", "logger_name": "polymarket.websocket", "message": "Connecting to WebSocket at wss://ws-subscriptions-clob.polymarket.com/ws"}
+{"timestamp": "2025-11-11T14:19:48.780970+00:00Z", "level": "WARNING", "logger_name": "polymarket.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 404, retrying in 2.0s (attempt 2/3)"}
+{"timestamp": "2025-11-11T14:19:50.791738+00:00Z", "level": "INFO", "logger_name": "polymarket.websocket", "message": "Connecting to WebSocket at wss://ws-subscriptions-clob.polymarket.com/ws"}
+{"timestamp": "2025-11-11T14:19:50.946074+00:00Z", "level": "ERROR", "logger_name": "polymarket.websocket", "message": "WebSocket connection failed after 3 attempts: server rejected WebSocket connection: HTTP 404"}
+{"timestamp": "2025-11-11T14:19:50.946074+00:00Z", "level": "WARNING", "logger_name": "polymarket.service", "message": "WebSocket unavailable - using REST polling only"}
+{"timestamp": "2025-11-11T14:19:50.947072+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Polymarket ingestion service started successfully"}
+{"timestamp": "2025-11-11T14:19:51.069209+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Loaded RSA private key for Kalshi authentication"}
+{"timestamp": "2025-11-11T14:19:51.070209+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Starting Kalshi ingestion service"}
+{"timestamp": "2025-11-11T14:19:51.564874+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:19:51.565878+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:19:51.669786+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:19:51.958560+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:19:53.570269+00:00Z", "level": "INFO", "logger_name": "main", "message": "Initializing market matcher..."}
+{"timestamp": "2025-11-11T14:19:53.578272+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Loaded allowlist with 4 categories"}
+{"timestamp": "2025-11-11T14:19:53.579270+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Matcher initialized (threshold: 0.7, allowlist categories: 4, embedding model: all-MiniLM-L6-v2 [lazy-loaded])"}
+{"timestamp": "2025-11-11T14:19:53.580272+00:00Z", "level": "INFO", "logger_name": "main", "message": "Performing initial market matching..."}
+{"timestamp": "2025-11-11T14:19:53.580272+00:00Z", "level": "INFO", "logger_name": "main", "message": "Found 20 Polymarket markets, 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:19:53.581273+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Matching 20 Polymarket markets with 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:19:53.582271+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Loading sentence transformer model: all-MiniLM-L6-v2"}
+{"timestamp": "2025-11-11T14:19:53.589276+00:00Z", "level": "INFO", "logger_name": "sentence_transformers.SentenceTransformer", "message": "Use pytorch device_name: cpu"}
+{"timestamp": "2025-11-11T14:19:53.597276+00:00Z", "level": "INFO", "logger_name": "sentence_transformers.SentenceTransformer", "message": "Load pretrained SentenceTransformer: all-MiniLM-L6-v2"}
+{"timestamp": "2025-11-11T14:19:55.110329+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Model loaded in 1.53s"}
+{"timestamp": "2025-11-11T14:20:01.787005+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Created 0 matched pairs (0 allowlisted)"}
+{"timestamp": "2025-11-11T14:20:01.788002+00:00Z", "level": "WARNING", "logger_name": "matcher", "message": "Zero matched pairs created from 20 Polymarket and 100 Kalshi markets. Consider:\n  - Lowering similarity_threshold (current: 0.7)\n  - Increasing max_resolution_time_diff_days (current: 30)\n  - Disabling require_resolution_source_match (current: False)"}
+{"timestamp": "2025-11-11T14:20:01.788002+00:00Z", "level": "INFO", "logger_name": "main", "message": "Created 0 matched pairs"}
+{"timestamp": "2025-11-11T14:20:01.788002+00:00Z", "level": "INFO", "logger_name": "main", "message": "Initializing fee calculator..."}
+{"timestamp": "2025-11-11T14:20:01.790006+00:00Z", "level": "INFO", "logger_name": "fees.kalshi", "message": "Loaded Kalshi fee schedule (effective: 2025-10-01)"}
+{"timestamp": "2025-11-11T14:20:01.790006+00:00Z", "level": "INFO", "logger_name": "main", "message": "Initializing arbitrage engine..."}
+{"timestamp": "2025-11-11T14:20:01.790006+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Arbitrage engine initialized (edge_floor: 0.5¢, slippage_buffer: 2.0%)"}
+{"timestamp": "2025-11-11T14:20:01.791002+00:00Z", "level": "INFO", "logger_name": "main", "message": "Initializing executors..."}
+{"timestamp": "2025-11-11T14:20:01.881361+00:00Z", "level": "INFO", "logger_name": "executor.polymarket", "message": "Polymarket CLOB client initialized (chain_id=137)"}
+{"timestamp": "2025-11-11T14:20:01.882357+00:00Z", "level": "INFO", "logger_name": "executor.polymarket", "message": "Polymarket executor initialized"}
+{"timestamp": "2025-11-11T14:20:01.982986+00:00Z", "level": "INFO", "logger_name": "executor.kalshi", "message": "Kalshi executor initialized (demo_mode: True)"}
+{"timestamp": "2025-11-11T14:20:01.982986+00:00Z", "level": "INFO", "logger_name": "main", "message": "Initializing execution coordinator..."}
+{"timestamp": "2025-11-11T14:20:01.983989+00:00Z", "level": "INFO", "logger_name": "execution.coordinator", "message": "Execution coordinator initialized"}
+{"timestamp": "2025-11-11T14:20:01.983989+00:00Z", "level": "INFO", "logger_name": "main", "message": "Initializing portfolio monitor..."}
+{"timestamp": "2025-11-11T14:20:01.984989+00:00Z", "level": "INFO", "logger_name": "monitor", "message": "Portfolio monitor initialized"}
+{"timestamp": "2025-11-11T14:20:01.984989+00:00Z", "level": "INFO", "logger_name": "monitor", "message": "Starting portfolio monitor"}
+{"timestamp": "2025-11-11T14:20:01.984989+00:00Z", "level": "INFO", "logger_name": "main", "message": "Initializing web server..."}
+{"timestamp": "2025-11-11T14:20:01.986987+00:00Z", "level": "INFO", "logger_name": "web_server", "message": "Web server initialized (host: 0.0.0.0, port: 8080)"}
+{"timestamp": "2025-11-11T14:20:01.986987+00:00Z", "level": "INFO", "logger_name": "web_server", "message": "Starting web server on 0.0.0.0:8080"}
+{"timestamp": "2025-11-11T14:20:01.986987+00:00Z", "level": "INFO", "logger_name": "monitor", "message": "Starting convergence monitoring loop"}
+{"timestamp": "2025-11-11T14:20:01.987987+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:20:02.099747+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:20:02.101745+00:00Z", "level": "INFO", "logger_name": "web_server", "message": "Web server running at http://0.0.0.0:8080"}
+{"timestamp": "2025-11-11T14:20:02.101745+00:00Z", "level": "INFO", "logger_name": "main", "message": "All services initialized successfully"}
+{"timestamp": "2025-11-11T14:20:02.101745+00:00Z", "level": "INFO", "logger_name": "main", "message": "Starting arbitrage loop (poll interval: 5s)"}
+{"timestamp": "2025-11-11T14:20:02.102746+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:20:02.102746+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:20:02.102746+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:20:02.394325+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:20:02.410842+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:20:02.411842+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 102 Kalshi markets"}
+{"timestamp": "2025-11-11T14:20:02.731515+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:20:02.732505+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:20:07.121694+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:20:07.122696+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:20:07.122696+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:20:07.460120+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:20:07.744003+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:20:07.750002+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:20:08.242660+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:20:08.243660+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 102 Kalshi markets"}
+{"timestamp": "2025-11-11T14:20:08.445835+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:20:08.445835+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:20:12.139920+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:20:12.140923+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:20:12.141921+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:20:12.816264+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:20:13.124576+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:20:13.470155+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:20:14.036701+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:20:14.037702+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 102 Kalshi markets"}
+{"timestamp": "2025-11-11T14:20:14.158622+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:20:14.158622+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:20:17.145997+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:20:17.145997+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:20:17.145997+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:20:18.178465+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:20:18.478582+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:20:19.176229+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:20:19.816185+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:20:19.816185+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 102 Kalshi markets"}
+{"timestamp": "2025-11-11T14:20:19.852636+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:20:19.852636+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:20:22.159124+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:20:22.160118+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:20:22.160118+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:20:23.547421+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:20:23.832123+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:20:24.876879+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:20:25.571487+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:20:25.572488+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:20:25.625670+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:20:25.626670+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 102 Kalshi markets"}
+{"timestamp": "2025-11-11T14:20:27.166383+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:20:27.167384+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:20:27.167384+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:20:28.879342+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:20:29.156692+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:20:30.594294+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:20:31.293271+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:20:31.293271+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:20:31.405406+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:20:31.405406+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 102 Kalshi markets"}
+{"timestamp": "2025-11-11T14:20:32.184724+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:20:32.185726+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:20:32.185726+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:20:34.208937+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:20:34.488423+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:20:36.311529+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:20:37.017830+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:20:37.017830+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:20:37.177792+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:20:37.178792+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:20:37.178792+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:20:37.203752+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:20:37.204752+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 102 Kalshi markets"}
+{"timestamp": "2025-11-11T14:20:39.548178+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:20:39.833821+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:20:42.023030+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:20:42.178444+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:20:42.179447+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:20:42.179447+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:20:42.728311+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:20:42.729311+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:20:42.992766+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:20:42.993778+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 102 Kalshi markets"}
+{"timestamp": "2025-11-11T14:20:44.972160+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:20:45.265887+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:20:47.197030+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:20:47.197030+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:20:47.197030+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:20:47.744312+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:20:48.452259+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:20:48.452259+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:20:48.763772+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:20:48.764772+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 102 Kalshi markets"}
+{"timestamp": "2025-11-11T14:20:50.312028+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:20:50.685299+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:20:52.226804+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:20:52.227804+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:20:52.227804+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:20:53.462488+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:20:54.161536+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:20:54.163535+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:20:54.646433+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:20:54.647432+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 102 Kalshi markets"}
+{"timestamp": "2025-11-11T14:20:55.752440+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:20:56.044719+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:20:57.244262+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:20:57.245266+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:20:57.245266+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:20:59.158002+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:20:59.851410+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:20:59.852407+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:21:00.454579+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:21:00.455579+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 102 Kalshi markets"}
+{"timestamp": "2025-11-11T14:21:01.115400+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:21:01.403167+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:21:02.270118+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:21:02.271119+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:21:02.271119+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:21:04.870036+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:21:05.568810+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:21:05.568810+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:21:06.119342+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:21:06.119342+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 102 Kalshi markets"}
+{"timestamp": "2025-11-11T14:21:06.459113+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:21:06.744852+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:21:07.270579+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:21:07.271579+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:21:07.271579+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:21:10.572903+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:21:11.265415+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:21:11.265415+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:21:11.821971+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:21:11.929295+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:21:11.930294+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 102 Kalshi markets"}
+{"timestamp": "2025-11-11T14:21:12.123050+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:21:12.270373+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:21:12.271534+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:21:12.271534+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:21:16.285441+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:21:17.000638+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:21:17.000638+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:21:17.169649+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:21:17.270369+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:21:17.270369+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:21:17.271375+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:21:17.463586+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:21:17.735920+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:21:17.736918+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 102 Kalshi markets"}
+{"timestamp": "2025-11-11T14:21:22.000240+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:21:22.281278+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:21:22.282278+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:21:22.282278+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:21:22.534624+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:21:22.728987+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:21:22.729987+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:21:22.828200+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:21:23.504618+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:21:23.504618+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 102 Kalshi markets"}
+{"timestamp": "2025-11-11T14:21:27.291768+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:21:27.293204+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:21:27.293204+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:21:27.742237+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:21:27.887974+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:21:28.171808+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:21:28.443961+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:21:28.444972+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:21:29.302991+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:21:29.303984+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 102 Kalshi markets"}
+{"timestamp": "2025-11-11T14:21:46.354068+00:00Z", "level": "INFO", "logger_name": "main", "message": "============================================================"}
+{"timestamp": "2025-11-11T14:21:46.355068+00:00Z", "level": "INFO", "logger_name": "main", "message": "Prediction Market Arbitrage System"}
+{"timestamp": "2025-11-11T14:21:46.355068+00:00Z", "level": "INFO", "logger_name": "main", "message": "============================================================"}
+{"timestamp": "2025-11-11T14:21:46.355068+00:00Z", "level": "INFO", "logger_name": "main", "message": "Config file: config.yaml"}
+{"timestamp": "2025-11-11T14:21:46.355068+00:00Z", "level": "INFO", "logger_name": "main", "message": "Paper trade mode: True"}
+{"timestamp": "2025-11-11T14:21:46.355068+00:00Z", "level": "INFO", "logger_name": "main", "message": "Auto-execute: True"}
+{"timestamp": "2025-11-11T14:21:46.355068+00:00Z", "level": "INFO", "logger_name": "main", "message": "Web port: 8080"}
+{"timestamp": "2025-11-11T14:21:46.355068+00:00Z", "level": "INFO", "logger_name": "main", "message": "Log level: INFO"}
+{"timestamp": "2025-11-11T14:21:46.356069+00:00Z", "level": "INFO", "logger_name": "main", "message": "============================================================"}
+{"timestamp": "2025-11-11T14:21:46.356069+00:00Z", "level": "INFO", "logger_name": "main", "message": "Configuration loaded successfully"}
+{"timestamp": "2025-11-11T14:21:46.356069+00:00Z", "level": "INFO", "logger_name": "main", "message": "Arbitrage system initialized"}
+{"timestamp": "2025-11-11T14:21:46.356069+00:00Z", "level": "INFO", "logger_name": "main", "message": "Signal handlers not available on this platform (Windows)"}
+{"timestamp": "2025-11-11T14:21:46.356069+00:00Z", "level": "INFO", "logger_name": "main", "message": "Initializing services..."}
+{"timestamp": "2025-11-11T14:21:46.356069+00:00Z", "level": "INFO", "logger_name": "main", "message": "Setting up database..."}
+{"timestamp": "2025-11-11T14:21:46.358072+00:00Z", "level": "INFO", "logger_name": "database", "message": "Database service initialized (path: data\\arbitrage.db)"}
+{"timestamp": "2025-11-11T14:21:46.360077+00:00Z", "level": "INFO", "logger_name": "database", "message": "Database connected"}
+{"timestamp": "2025-11-11T14:21:46.360077+00:00Z", "level": "INFO", "logger_name": "database", "message": "Initializing database schema"}
+{"timestamp": "2025-11-11T14:21:46.362075+00:00Z", "level": "INFO", "logger_name": "database", "message": "Database schema initialized"}
+{"timestamp": "2025-11-11T14:21:46.362075+00:00Z", "level": "INFO", "logger_name": "main", "message": "Starting ingestion services..."}
+{"timestamp": "2025-11-11T14:21:46.362075+00:00Z", "level": "INFO", "logger_name": "main", "message": "Using market poll interval: 5s"}
+{"timestamp": "2025-11-11T14:21:46.362075+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Starting Polymarket ingestion service"}
+{"timestamp": "2025-11-11T14:21:46.362075+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:21:47.111532+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:21:47.112533+00:00Z", "level": "ERROR", "logger_name": "polymarket.service", "message": "No token IDs extracted from 20 markets. Failed extractions: 20"}
+{"timestamp": "2025-11-11T14:21:47.112533+00:00Z", "level": "ERROR", "logger_name": "polymarket.service", "message": "  Sample failed extraction - Market: 502517 | Title: ARCH Will the match be a draw? | Metadata keys: ['id', 'question', 'conditionId', 'slug', 'resolutionSource', 'endDate', 'startDate', 'image', 'icon', 'description', 'outcomes', 'active', 'closed', 'marketMakerAddress', 'createdAt', 'updatedAt', 'new', 'featured', 'submitted_by', 'archived', 'restricted', 'groupItemTitle', 'groupItemThreshold', 'enableOrderBook', 'orderPriceMinTickSize', 'orderMinSize', 'startDateIso', 'volume1wk', 'volume1mo', 'volume1yr', 'umaBond', 'umaReward', 'volume24hrAmm', 'volume1wkAmm', 'volume1moAmm', 'volume1yrAmm', 'volume24hrClob', 'volume1wkClob', 'volume1moClob', 'volume1yrClob', 'volumeAmm', 'volumeClob', 'liquidityAmm', 'liquidityClob', 'negRisk', 'events', 'ready', 'funded', 'cyom', 'competitive', 'pagerDutyNotificationEnabled', 'approved', 'rewardsMinSize', 'rewardsMaxSpread', 'spread', 'oneDayPriceChange', 'oneHourPriceChange', 'oneWeekPriceChange', 'oneMonthPriceChange', 'oneYearPriceChange', 'lastTradePrice', 'bestBid', 'bestAsk', 'clearBookOnStart', 'manualActivation', 'negRiskOther', 'umaResolutionStatuses', 'pendingDeployment', 'deploying', 'rfqEnabled', 'holdingRewardsEnabled', 'feesEnabled']"}
+{"timestamp": "2025-11-11T14:21:47.112533+00:00Z", "level": "ERROR", "logger_name": "polymarket.service", "message": "  Sample failed extraction - Market: 516706 | Title: Fed rate hike in 2025? | Metadata keys: ['id', 'question', 'conditionId', 'slug', 'resolutionSource', 'endDate', 'liquidity', 'startDate', 'image', 'icon', 'description', 'outcomes', 'outcomePrices', 'volume', 'active', 'closed', 'marketMakerAddress', 'createdAt', 'updatedAt', 'new', 'featured', 'submitted_by', 'archived', 'resolvedBy', 'restricted', 'groupItemTitle', 'groupItemThreshold', 'questionID', 'enableOrderBook', 'orderPriceMinTickSize', 'orderMinSize', 'volumeNum', 'liquidityNum', 'endDateIso', 'startDateIso', 'hasReviewedDates', 'volume24hr', 'volume1wk', 'volume1mo', 'volume1yr', 'clobTokenIds', 'umaBond', 'umaReward', 'volume24hrClob', 'volume1wkClob', 'volume1moClob', 'volume1yrClob', 'volumeClob', 'liquidityClob', 'acceptingOrders', 'negRisk', 'events', 'ready', 'funded', 'acceptingOrdersTimestamp', 'cyom', 'competitive', 'pagerDutyNotificationEnabled', 'approved', 'rewardsMinSize', 'rewardsMaxSpread', 'spread', 'oneDayPriceChange', 'oneWeekPriceChange', 'oneMonthPriceChange', 'lastTradePrice', 'bestBid', 'bestAsk', 'automaticallyActive', 'clearBookOnStart', 'manualActivation', 'negRiskOther', 'umaResolutionStatuses', 'pendingDeployment', 'deploying', 'rfqEnabled', 'holdingRewardsEnabled', 'feesEnabled']"}
+{"timestamp": "2025-11-11T14:21:47.113533+00:00Z", "level": "ERROR", "logger_name": "polymarket.service", "message": "  Sample failed extraction - Market: 516710 | Title: US recession in 2025? | Metadata keys: ['id', 'question', 'conditionId', 'slug', 'resolutionSource', 'endDate', 'liquidity', 'startDate', 'image', 'icon', 'description', 'outcomes', 'outcomePrices', 'volume', 'active', 'closed', 'marketMakerAddress', 'createdAt', 'updatedAt', 'new', 'featured', 'submitted_by', 'archived', 'resolvedBy', 'restricted', 'groupItemTitle', 'groupItemThreshold', 'questionID', 'enableOrderBook', 'orderPriceMinTickSize', 'orderMinSize', 'volumeNum', 'liquidityNum', 'endDateIso', 'startDateIso', 'hasReviewedDates', 'volume24hr', 'volume1wk', 'volume1mo', 'volume1yr', 'clobTokenIds', 'umaBond', 'umaReward', 'volume24hrClob', 'volume1wkClob', 'volume1moClob', 'volume1yrClob', 'volumeClob', 'liquidityClob', 'acceptingOrders', 'negRisk', 'events', 'ready', 'funded', 'acceptingOrdersTimestamp', 'cyom', 'competitive', 'pagerDutyNotificationEnabled', 'approved', 'clobRewards', 'rewardsMinSize', 'rewardsMaxSpread', 'spread', 'oneDayPriceChange', 'oneWeekPriceChange', 'oneMonthPriceChange', 'lastTradePrice', 'bestBid', 'bestAsk', 'automaticallyActive', 'clearBookOnStart', 'manualActivation', 'negRiskOther', 'umaResolutionStatuses', 'pendingDeployment', 'deploying', 'rfqEnabled', 'holdingRewardsEnabled', 'feesEnabled']"}
+{"timestamp": "2025-11-11T14:21:47.113533+00:00Z", "level": "WARNING", "logger_name": "polymarket.service", "message": "Order book ingestion will be unavailable without token IDs"}
+{"timestamp": "2025-11-11T14:21:47.114533+00:00Z", "level": "INFO", "logger_name": "polymarket.websocket", "message": "Connecting to WebSocket at wss://ws-subscriptions-clob.polymarket.com/ws"}
+{"timestamp": "2025-11-11T14:21:47.278768+00:00Z", "level": "WARNING", "logger_name": "polymarket.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 404, retrying in 1.0s (attempt 1/3)"}
+{"timestamp": "2025-11-11T14:21:48.285647+00:00Z", "level": "INFO", "logger_name": "polymarket.websocket", "message": "Connecting to WebSocket at wss://ws-subscriptions-clob.polymarket.com/ws"}
+{"timestamp": "2025-11-11T14:21:48.436803+00:00Z", "level": "WARNING", "logger_name": "polymarket.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 404, retrying in 2.0s (attempt 2/3)"}
+{"timestamp": "2025-11-11T14:21:50.437833+00:00Z", "level": "INFO", "logger_name": "polymarket.websocket", "message": "Connecting to WebSocket at wss://ws-subscriptions-clob.polymarket.com/ws"}
+{"timestamp": "2025-11-11T14:21:50.587146+00:00Z", "level": "ERROR", "logger_name": "polymarket.websocket", "message": "WebSocket connection failed after 3 attempts: server rejected WebSocket connection: HTTP 404"}
+{"timestamp": "2025-11-11T14:21:50.588146+00:00Z", "level": "WARNING", "logger_name": "polymarket.service", "message": "WebSocket unavailable - using REST polling only"}
+{"timestamp": "2025-11-11T14:21:50.588146+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Polymarket ingestion service started successfully"}
+{"timestamp": "2025-11-11T14:21:50.645665+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Loaded RSA private key for Kalshi authentication"}
+{"timestamp": "2025-11-11T14:21:50.645665+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Starting Kalshi ingestion service"}
+{"timestamp": "2025-11-11T14:21:51.331175+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:21:51.331175+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:21:51.382623+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:21:51.664345+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:21:53.334555+00:00Z", "level": "INFO", "logger_name": "main", "message": "Initializing market matcher..."}
+{"timestamp": "2025-11-11T14:21:53.335612+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Loaded allowlist with 4 categories"}
+{"timestamp": "2025-11-11T14:21:53.336274+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Matcher initialized (threshold: 0.7, allowlist categories: 4, embedding model: all-MiniLM-L6-v2 [lazy-loaded])"}
+{"timestamp": "2025-11-11T14:21:53.336274+00:00Z", "level": "INFO", "logger_name": "main", "message": "Performing initial market matching..."}
+{"timestamp": "2025-11-11T14:21:53.336274+00:00Z", "level": "INFO", "logger_name": "main", "message": "Found 20 Polymarket markets, 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:21:53.336274+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Matching 20 Polymarket markets with 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:21:53.337291+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Loading sentence transformer model: all-MiniLM-L6-v2"}
+{"timestamp": "2025-11-11T14:21:53.342289+00:00Z", "level": "INFO", "logger_name": "sentence_transformers.SentenceTransformer", "message": "Use pytorch device_name: cpu"}
+{"timestamp": "2025-11-11T14:21:53.343285+00:00Z", "level": "INFO", "logger_name": "sentence_transformers.SentenceTransformer", "message": "Load pretrained SentenceTransformer: all-MiniLM-L6-v2"}
+{"timestamp": "2025-11-11T14:21:54.264099+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Model loaded in 0.93s"}
+{"timestamp": "2025-11-11T14:21:57.456014+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Created 0 matched pairs (0 allowlisted)"}
+{"timestamp": "2025-11-11T14:21:57.457010+00:00Z", "level": "WARNING", "logger_name": "matcher", "message": "Zero matched pairs created from 20 Polymarket and 100 Kalshi markets. Consider:\n  - Lowering similarity_threshold (current: 0.7)\n  - Increasing max_resolution_time_diff_days (current: 30)\n  - Disabling require_resolution_source_match (current: False)"}
+{"timestamp": "2025-11-11T14:21:57.457010+00:00Z", "level": "INFO", "logger_name": "main", "message": "Created 0 matched pairs"}
+{"timestamp": "2025-11-11T14:21:57.457010+00:00Z", "level": "INFO", "logger_name": "main", "message": "Initializing fee calculator..."}
+{"timestamp": "2025-11-11T14:21:57.458008+00:00Z", "level": "INFO", "logger_name": "fees.kalshi", "message": "Loaded Kalshi fee schedule (effective: 2025-10-01)"}
+{"timestamp": "2025-11-11T14:21:57.459010+00:00Z", "level": "INFO", "logger_name": "main", "message": "Initializing arbitrage engine..."}
+{"timestamp": "2025-11-11T14:21:57.459010+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Arbitrage engine initialized (edge_floor: 0.5¢, slippage_buffer: 2.0%)"}
+{"timestamp": "2025-11-11T14:21:57.459010+00:00Z", "level": "INFO", "logger_name": "main", "message": "Initializing executors..."}
+{"timestamp": "2025-11-11T14:21:57.475007+00:00Z", "level": "INFO", "logger_name": "executor.polymarket", "message": "Polymarket CLOB client initialized (chain_id=137)"}
+{"timestamp": "2025-11-11T14:21:57.475007+00:00Z", "level": "INFO", "logger_name": "executor.polymarket", "message": "Polymarket executor initialized"}
+{"timestamp": "2025-11-11T14:21:57.510999+00:00Z", "level": "INFO", "logger_name": "executor.kalshi", "message": "Kalshi executor initialized (demo_mode: True)"}
+{"timestamp": "2025-11-11T14:21:57.510999+00:00Z", "level": "INFO", "logger_name": "main", "message": "Initializing execution coordinator..."}
+{"timestamp": "2025-11-11T14:21:57.511823+00:00Z", "level": "INFO", "logger_name": "execution.coordinator", "message": "Execution coordinator initialized"}
+{"timestamp": "2025-11-11T14:21:57.511823+00:00Z", "level": "INFO", "logger_name": "main", "message": "Initializing portfolio monitor..."}
+{"timestamp": "2025-11-11T14:21:57.511823+00:00Z", "level": "INFO", "logger_name": "monitor", "message": "Portfolio monitor initialized"}
+{"timestamp": "2025-11-11T14:21:57.511823+00:00Z", "level": "INFO", "logger_name": "monitor", "message": "Starting portfolio monitor"}
+{"timestamp": "2025-11-11T14:21:57.512663+00:00Z", "level": "INFO", "logger_name": "main", "message": "Initializing web server..."}
+{"timestamp": "2025-11-11T14:21:57.513569+00:00Z", "level": "INFO", "logger_name": "web_server", "message": "Web server initialized (host: 0.0.0.0, port: 8080)"}
+{"timestamp": "2025-11-11T14:21:57.513569+00:00Z", "level": "INFO", "logger_name": "web_server", "message": "Starting web server on 0.0.0.0:8080"}
+{"timestamp": "2025-11-11T14:21:57.513569+00:00Z", "level": "INFO", "logger_name": "monitor", "message": "Starting convergence monitoring loop"}
+{"timestamp": "2025-11-11T14:21:57.513569+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:21:57.568726+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:21:57.569726+00:00Z", "level": "INFO", "logger_name": "web_server", "message": "Web server running at http://0.0.0.0:8080"}
+{"timestamp": "2025-11-11T14:21:57.569726+00:00Z", "level": "INFO", "logger_name": "main", "message": "All services initialized successfully"}
+{"timestamp": "2025-11-11T14:21:57.569726+00:00Z", "level": "INFO", "logger_name": "main", "message": "Starting arbitrage loop (poll interval: 5s)"}
+{"timestamp": "2025-11-11T14:21:57.570726+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:21:57.570726+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:21:57.570726+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:21:57.858702+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:21:58.181519+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:21:58.182529+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:21:58.222207+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:21:58.222207+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:22:02.584318+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:22:02.584318+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:22:02.585318+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:22:02.921821+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:22:03.204633+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:22:03.213885+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:22:03.885580+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:22:03.885580+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:22:04.023806+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:22:04.024801+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:22:07.589365+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:22:07.590370+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:22:07.591371+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:22:08.275326+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:22:08.555830+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:22:08.897864+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:22:09.579498+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:22:09.579498+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:22:09.850672+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:22:09.851672+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:22:12.588604+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:22:12.589813+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:22:12.590829+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:22:13.609849+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:22:13.899995+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:22:14.582512+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:22:15.263669+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:22:15.263669+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:22:15.656614+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:22:15.656614+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:22:17.597983+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:22:17.597983+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:22:17.598985+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:22:18.960817+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:22:19.243491+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:22:20.267709+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:22:20.961596+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:22:20.961596+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:22:21.331213+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:22:21.331213+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:22:22.606290+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:22:22.607296+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:22:22.608294+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:22:24.298738+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:22:24.601468+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:22:25.971668+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:22:26.685450+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:22:26.685450+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:22:27.134247+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:22:27.135246+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:22:27.622510+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:22:27.623527+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:22:27.623527+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:22:29.670759+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:22:29.961291+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:22:31.692512+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:22:32.392820+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:22:32.392820+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:22:32.629335+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:22:32.629335+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:22:32.630409+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:22:32.964760+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:22:32.965759+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:22:35.034175+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:22:35.328129+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:22:37.410439+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:22:37.646187+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:22:37.646187+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:22:37.646187+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:22:38.103033+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:22:38.103033+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:22:38.804934+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:22:38.804934+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:22:40.375416+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:22:40.653156+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:22:42.652780+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:22:42.652780+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:22:42.653779+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:22:43.121938+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:22:43.806474+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:22:43.808472+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:22:44.615513+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:22:44.616512+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:22:45.732512+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:22:46.012722+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:22:47.667666+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:22:47.667666+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:22:47.668763+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:22:48.819317+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:22:49.515222+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:22:49.515222+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:22:50.483282+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:22:50.484283+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:22:51.087158+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:22:51.325730+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:22:52.668227+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:22:52.668227+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:22:52.669224+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:22:54.525372+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:22:55.215751+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:22:55.215751+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:22:56.295469+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:22:56.296589+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:22:56.379518+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:22:56.655889+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:22:57.689058+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:22:57.690063+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:22:57.691064+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:23:00.229579+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:23:00.923106+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:23:00.924121+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:23:01.719342+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:23:02.004915+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:23:02.062346+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:23:02.063344+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:23:02.697212+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:23:02.697212+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:23:02.698222+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:23:05.921113+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:23:06.604284+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:23:06.605291+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:23:07.053938+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:23:07.342313+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:23:07.707429+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:23:07.708425+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:23:07.708425+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:23:07.725439+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:23:07.726432+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:23:37.218339+00:00Z", "level": "INFO", "logger_name": "main", "message": "============================================================"}
+{"timestamp": "2025-11-11T14:23:37.219339+00:00Z", "level": "INFO", "logger_name": "main", "message": "Prediction Market Arbitrage System"}
+{"timestamp": "2025-11-11T14:23:37.220340+00:00Z", "level": "INFO", "logger_name": "main", "message": "============================================================"}
+{"timestamp": "2025-11-11T14:23:37.220340+00:00Z", "level": "INFO", "logger_name": "main", "message": "Config file: config.yaml"}
+{"timestamp": "2025-11-11T14:23:37.221339+00:00Z", "level": "INFO", "logger_name": "main", "message": "Paper trade mode: True"}
+{"timestamp": "2025-11-11T14:23:37.222340+00:00Z", "level": "INFO", "logger_name": "main", "message": "Auto-execute: True"}
+{"timestamp": "2025-11-11T14:23:37.222340+00:00Z", "level": "INFO", "logger_name": "main", "message": "Web port: 8080"}
+{"timestamp": "2025-11-11T14:23:37.223341+00:00Z", "level": "INFO", "logger_name": "main", "message": "Log level: INFO"}
+{"timestamp": "2025-11-11T14:23:37.223341+00:00Z", "level": "INFO", "logger_name": "main", "message": "============================================================"}
+{"timestamp": "2025-11-11T14:23:37.224341+00:00Z", "level": "INFO", "logger_name": "main", "message": "Configuration loaded successfully"}
+{"timestamp": "2025-11-11T14:23:37.225338+00:00Z", "level": "INFO", "logger_name": "main", "message": "Arbitrage system initialized"}
+{"timestamp": "2025-11-11T14:23:37.225338+00:00Z", "level": "INFO", "logger_name": "main", "message": "Signal handlers not available on this platform (Windows)"}
+{"timestamp": "2025-11-11T14:23:37.226342+00:00Z", "level": "INFO", "logger_name": "main", "message": "Initializing services..."}
+{"timestamp": "2025-11-11T14:23:37.226342+00:00Z", "level": "INFO", "logger_name": "main", "message": "Setting up database..."}
+{"timestamp": "2025-11-11T14:23:37.227340+00:00Z", "level": "INFO", "logger_name": "database", "message": "Database service initialized (path: data\\arbitrage.db)"}
+{"timestamp": "2025-11-11T14:23:37.231338+00:00Z", "level": "INFO", "logger_name": "database", "message": "Database connected"}
+{"timestamp": "2025-11-11T14:23:37.232339+00:00Z", "level": "INFO", "logger_name": "database", "message": "Initializing database schema"}
+{"timestamp": "2025-11-11T14:23:37.237338+00:00Z", "level": "INFO", "logger_name": "database", "message": "Database schema initialized"}
+{"timestamp": "2025-11-11T14:23:37.237338+00:00Z", "level": "INFO", "logger_name": "main", "message": "Starting ingestion services..."}
+{"timestamp": "2025-11-11T14:23:37.237338+00:00Z", "level": "INFO", "logger_name": "main", "message": "Using market poll interval: 5s"}
+{"timestamp": "2025-11-11T14:23:37.238339+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Starting Polymarket ingestion service"}
+{"timestamp": "2025-11-11T14:23:37.238339+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:23:38.000857+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:23:38.001855+00:00Z", "level": "ERROR", "logger_name": "polymarket.service", "message": "No token IDs extracted from 20 markets. Failed extractions: 20"}
+{"timestamp": "2025-11-11T14:23:38.001855+00:00Z", "level": "ERROR", "logger_name": "polymarket.service", "message": "  Sample failed extraction - Market: 502517 | Title: ARCH Will the match be a draw? | Metadata keys: ['id', 'question', 'conditionId', 'slug', 'resolutionSource', 'endDate', 'startDate', 'image', 'icon', 'description']... | clobTokenIds: NOT_FOUND"}
+{"timestamp": "2025-11-11T14:23:38.002855+00:00Z", "level": "ERROR", "logger_name": "polymarket.service", "message": "  Sample failed extraction - Market: 516706 | Title: Fed rate hike in 2025? | Metadata keys: ['id', 'question', 'conditionId', 'slug', 'resolutionSource', 'endDate', 'liquidity', 'startDate', 'image', 'icon']... | clobTokenIds: [\"60487116984468020978247225474488676749601001829886755968952521846780452448915\", \"81104637750588840860328515305303028259865221573278091453716127842023614249200\"]"}
+{"timestamp": "2025-11-11T14:23:38.002855+00:00Z", "level": "ERROR", "logger_name": "polymarket.service", "message": "  Sample failed extraction - Market: 516710 | Title: US recession in 2025? | Metadata keys: ['id', 'question', 'conditionId', 'slug', 'resolutionSource', 'endDate', 'liquidity', 'startDate', 'image', 'icon']... | clobTokenIds: [\"104173557214744537570424345347209544585775842950109756851652855913015295701992\", \"44528029102356085806317866371026691780796471200782980570839327755136990994869\"]"}
+{"timestamp": "2025-11-11T14:23:38.002855+00:00Z", "level": "WARNING", "logger_name": "polymarket.service", "message": "Order book ingestion will be unavailable without token IDs"}
+{"timestamp": "2025-11-11T14:23:38.002855+00:00Z", "level": "INFO", "logger_name": "polymarket.websocket", "message": "Connecting to WebSocket at wss://ws-subscriptions-clob.polymarket.com/ws"}
+{"timestamp": "2025-11-11T14:23:38.173111+00:00Z", "level": "WARNING", "logger_name": "polymarket.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 404, retrying in 1.0s (attempt 1/3)"}
+{"timestamp": "2025-11-11T14:23:39.183634+00:00Z", "level": "INFO", "logger_name": "polymarket.websocket", "message": "Connecting to WebSocket at wss://ws-subscriptions-clob.polymarket.com/ws"}
+{"timestamp": "2025-11-11T14:23:39.334340+00:00Z", "level": "WARNING", "logger_name": "polymarket.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 404, retrying in 2.0s (attempt 2/3)"}
+{"timestamp": "2025-11-11T14:23:41.348387+00:00Z", "level": "INFO", "logger_name": "polymarket.websocket", "message": "Connecting to WebSocket at wss://ws-subscriptions-clob.polymarket.com/ws"}
+{"timestamp": "2025-11-11T14:23:41.498649+00:00Z", "level": "ERROR", "logger_name": "polymarket.websocket", "message": "WebSocket connection failed after 3 attempts: server rejected WebSocket connection: HTTP 404"}
+{"timestamp": "2025-11-11T14:23:41.499649+00:00Z", "level": "WARNING", "logger_name": "polymarket.service", "message": "WebSocket unavailable - using REST polling only"}
+{"timestamp": "2025-11-11T14:23:41.499649+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Polymarket ingestion service started successfully"}
+{"timestamp": "2025-11-11T14:23:41.563500+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Loaded RSA private key for Kalshi authentication"}
+{"timestamp": "2025-11-11T14:23:41.563500+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Starting Kalshi ingestion service"}
+{"timestamp": "2025-11-11T14:23:42.395030+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:23:42.396030+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:23:42.435036+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:23:42.727846+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:23:44.392369+00:00Z", "level": "INFO", "logger_name": "main", "message": "Initializing market matcher..."}
+{"timestamp": "2025-11-11T14:23:44.393371+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Loaded allowlist with 4 categories"}
+{"timestamp": "2025-11-11T14:23:44.394371+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Matcher initialized (threshold: 0.7, allowlist categories: 4, embedding model: all-MiniLM-L6-v2 [lazy-loaded])"}
+{"timestamp": "2025-11-11T14:23:44.394371+00:00Z", "level": "INFO", "logger_name": "main", "message": "Performing initial market matching..."}
+{"timestamp": "2025-11-11T14:23:44.394371+00:00Z", "level": "INFO", "logger_name": "main", "message": "Found 20 Polymarket markets, 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:23:44.395375+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Matching 20 Polymarket markets with 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:23:44.395375+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Loading sentence transformer model: all-MiniLM-L6-v2"}
+{"timestamp": "2025-11-11T14:23:44.398367+00:00Z", "level": "INFO", "logger_name": "sentence_transformers.SentenceTransformer", "message": "Use pytorch device_name: cpu"}
+{"timestamp": "2025-11-11T14:23:44.399368+00:00Z", "level": "INFO", "logger_name": "sentence_transformers.SentenceTransformer", "message": "Load pretrained SentenceTransformer: all-MiniLM-L6-v2"}
+{"timestamp": "2025-11-11T14:23:45.270365+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Model loaded in 0.87s"}
+{"timestamp": "2025-11-11T14:23:48.204323+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Created 0 matched pairs (0 allowlisted)"}
+{"timestamp": "2025-11-11T14:23:48.204323+00:00Z", "level": "WARNING", "logger_name": "matcher", "message": "Zero matched pairs created from 20 Polymarket and 100 Kalshi markets. Consider:\n  - Lowering similarity_threshold (current: 0.7)\n  - Increasing max_resolution_time_diff_days (current: 30)\n  - Disabling require_resolution_source_match (current: False)"}
+{"timestamp": "2025-11-11T14:23:48.204323+00:00Z", "level": "INFO", "logger_name": "main", "message": "Created 0 matched pairs"}
+{"timestamp": "2025-11-11T14:23:48.204323+00:00Z", "level": "INFO", "logger_name": "main", "message": "Initializing fee calculator..."}
+{"timestamp": "2025-11-11T14:23:48.205318+00:00Z", "level": "INFO", "logger_name": "fees.kalshi", "message": "Loaded Kalshi fee schedule (effective: 2025-10-01)"}
+{"timestamp": "2025-11-11T14:23:48.205318+00:00Z", "level": "INFO", "logger_name": "main", "message": "Initializing arbitrage engine..."}
+{"timestamp": "2025-11-11T14:23:48.205318+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Arbitrage engine initialized (edge_floor: 0.5¢, slippage_buffer: 2.0%)"}
+{"timestamp": "2025-11-11T14:23:48.206322+00:00Z", "level": "INFO", "logger_name": "main", "message": "Initializing executors..."}
+{"timestamp": "2025-11-11T14:23:48.217324+00:00Z", "level": "INFO", "logger_name": "executor.polymarket", "message": "Polymarket CLOB client initialized (chain_id=137)"}
+{"timestamp": "2025-11-11T14:23:48.218323+00:00Z", "level": "INFO", "logger_name": "executor.polymarket", "message": "Polymarket executor initialized"}
+{"timestamp": "2025-11-11T14:23:48.261411+00:00Z", "level": "INFO", "logger_name": "executor.kalshi", "message": "Kalshi executor initialized (demo_mode: True)"}
+{"timestamp": "2025-11-11T14:23:48.261411+00:00Z", "level": "INFO", "logger_name": "main", "message": "Initializing execution coordinator..."}
+{"timestamp": "2025-11-11T14:23:48.262411+00:00Z", "level": "INFO", "logger_name": "execution.coordinator", "message": "Execution coordinator initialized"}
+{"timestamp": "2025-11-11T14:23:48.262411+00:00Z", "level": "INFO", "logger_name": "main", "message": "Initializing portfolio monitor..."}
+{"timestamp": "2025-11-11T14:23:48.262411+00:00Z", "level": "INFO", "logger_name": "monitor", "message": "Portfolio monitor initialized"}
+{"timestamp": "2025-11-11T14:23:48.262411+00:00Z", "level": "INFO", "logger_name": "monitor", "message": "Starting portfolio monitor"}
+{"timestamp": "2025-11-11T14:23:48.262411+00:00Z", "level": "INFO", "logger_name": "main", "message": "Initializing web server..."}
+{"timestamp": "2025-11-11T14:23:48.263409+00:00Z", "level": "INFO", "logger_name": "web_server", "message": "Web server initialized (host: 0.0.0.0, port: 8080)"}
+{"timestamp": "2025-11-11T14:23:48.263409+00:00Z", "level": "INFO", "logger_name": "web_server", "message": "Starting web server on 0.0.0.0:8080"}
+{"timestamp": "2025-11-11T14:23:48.263409+00:00Z", "level": "INFO", "logger_name": "monitor", "message": "Starting convergence monitoring loop"}
+{"timestamp": "2025-11-11T14:23:48.264413+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:23:48.305964+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:23:48.306965+00:00Z", "level": "INFO", "logger_name": "web_server", "message": "Web server running at http://0.0.0.0:8080"}
+{"timestamp": "2025-11-11T14:23:48.307964+00:00Z", "level": "INFO", "logger_name": "main", "message": "All services initialized successfully"}
+{"timestamp": "2025-11-11T14:23:48.308961+00:00Z", "level": "INFO", "logger_name": "main", "message": "Starting arbitrage loop (poll interval: 5s)"}
+{"timestamp": "2025-11-11T14:23:48.308961+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:23:48.309963+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:23:48.309963+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:23:48.617421+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:23:48.933365+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:23:48.934365+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:23:48.940365+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:23:48.942367+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:23:53.333344+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:23:53.334337+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:23:53.334337+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:23:53.757648+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:23:53.939476+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:23:54.069409+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:23:54.617118+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:23:54.617118+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:23:54.749045+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:23:54.750044+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:23:58.339761+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:23:58.340775+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:23:58.340775+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:23:59.221919+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:23:59.536067+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:23:59.634159+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:24:00.345684+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:24:00.346690+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:24:00.553735+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:24:00.554746+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:24:03.337654+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:24:03.337654+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:24:03.339080+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:24:04.649198+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:24:04.942921+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:24:05.357475+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:24:06.050120+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:24:06.050120+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:24:06.368722+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:24:06.369717+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:24:08.359358+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:24:08.359358+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:24:08.360359+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:24:10.037628+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:24:10.346204+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:24:11.052873+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:24:11.769076+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:24:11.769076+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:24:12.265585+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:24:12.266583+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:24:13.370954+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:24:13.371956+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:24:13.371956+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:24:15.448717+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:24:15.761053+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:24:16.777486+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:24:17.464280+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:24:17.465278+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:24:17.984800+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:24:17.984800+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:24:18.396341+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:24:18.396341+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:24:18.397334+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:24:20.867195+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:24:21.096723+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:24:22.479396+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:24:23.171032+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:24:23.172032+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:24:23.417437+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:24:23.417437+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:24:23.418441+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:24:23.635899+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:24:23.635899+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:24:26.178773+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:24:26.480708+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:24:28.171351+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:24:28.435410+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:24:28.436414+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:24:28.436414+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:24:28.878499+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:24:28.878499+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:24:29.075050+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:24:29.076049+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:24:31.619329+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:24:31.922312+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:24:33.449715+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:24:33.449715+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:24:33.450714+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:24:33.874727+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:24:34.576617+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:24:34.576617+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:24:34.900698+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:24:34.901694+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:24:37.046654+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:24:37.396953+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:24:38.464991+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:24:38.465990+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:24:38.465990+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:24:39.590254+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:24:40.304257+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:24:40.305262+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:24:40.775686+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:24:40.776685+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:24:42.549382+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:24:42.853813+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:24:43.474058+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:24:43.474058+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:24:43.475064+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:24:45.328012+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:24:46.037560+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:24:46.038550+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:24:46.627888+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:24:46.627888+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:24:48.001714+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:24:48.309098+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:24:48.474550+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:24:48.474550+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:24:48.475540+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:24:51.042021+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:24:51.747597+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:24:51.748597+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:24:52.325810+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:24:52.326808+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:24:53.478406+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:24:53.480922+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:24:53.480922+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:24:53.481921+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:24:53.800675+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:24:56.759371+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:24:57.452887+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:24:57.453894+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:24:58.146652+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:24:58.147651+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:24:58.499684+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:24:58.499684+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:24:58.499684+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:24:58.951874+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:24:59.252719+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:25:02.468091+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:25:03.159485+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:25:03.160482+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:25:03.512668+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:25:03.513664+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:25:03.514666+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:25:03.975817+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:25:03.976818+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:25:04.323269+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:25:04.578030+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:25:08.164626+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:25:08.522992+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:25:08.524221+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:25:08.524221+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:25:08.869230+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:25:08.870223+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:25:09.725523+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:25:09.785522+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:25:09.786524+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:25:10.035961+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:25:13.546464+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:25:13.546464+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:25:13.547491+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:25:13.889729+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:25:14.595784+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:25:14.596781+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:25:15.153117+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:25:15.443675+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:25:15.444676+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:25:15.444676+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:25:18.561050+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:25:18.561050+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:25:18.561050+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:25:19.603938+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:25:20.310201+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:25:20.312201+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:25:20.542536+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:25:20.847337+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:25:21.237641+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:25:21.237641+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:25:23.568256+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:25:23.569256+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:25:23.569256+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:25:25.308406+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:25:25.967502+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:25:26.032246+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:25:26.033242+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:25:26.289075+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:25:27.016117+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:25:27.017117+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:25:28.586846+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:25:28.586846+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:25:28.588129+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:25:31.035832+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:25:31.392761+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:25:31.707802+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:25:31.712224+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:25:31.713210+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:25:32.807365+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:25:32.808364+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:25:33.596954+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:25:33.598364+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:25:33.598364+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:25:36.848845+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:25:36.849845+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:25:37.159271+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:25:37.539305+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:25:37.540303+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:25:38.601152+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:25:38.601152+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:25:38.603296+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:25:38.603296+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:25:38.603296+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:25:42.281745+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:25:42.570519+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:25:42.580519+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:25:43.268360+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:25:43.268360+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:25:43.620130+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:25:43.621133+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:25:43.621133+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:25:44.398306+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:25:44.399306+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:25:47.679199+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:25:47.980326+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:25:48.275706+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:25:48.635944+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:25:48.643939+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:25:48.644938+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:25:49.009718+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:25:49.009718+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:25:50.076746+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:25:50.077602+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:25:53.067283+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:25:53.367917+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:25:53.637113+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:25:53.641112+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:25:53.642112+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:25:54.025799+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:25:54.726152+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:25:54.728153+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:25:55.877612+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:25:55.878895+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:25:58.479047+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:25:58.639439+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:25:58.640657+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:25:58.640657+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:25:58.816491+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:25:59.748089+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:26:00.458880+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:26:00.459881+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:26:01.686432+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:26:01.686432+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:26:03.655383+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:26:03.656383+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:26:03.657385+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:26:03.974672+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:26:04.273533+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:26:05.451632+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:26:06.163709+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:26:06.165707+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:26:07.543732+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:26:07.544731+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:26:08.672894+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:26:08.673895+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:26:08.675894+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:26:09.416115+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:26:09.708616+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:26:11.192551+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:26:11.876271+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:26:11.877272+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:26:13.409233+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:26:13.410234+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:26:13.691903+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:26:13.691903+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:26:13.692915+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:26:14.857101+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:26:15.154851+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:26:16.884290+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:26:17.581911+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:26:17.584912+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:26:18.707383+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:26:18.708498+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:26:18.708498+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:26:19.270623+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:26:19.273626+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:26:20.253818+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:26:20.497673+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:26:22.581171+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:26:23.280498+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:26:23.280498+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}
+{"timestamp": "2025-11-11T14:26:23.703798+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:26:23.703798+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:26:23.704801+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:26:25.127592+00:00Z", "level": "INFO", "logger_name": "kalshi.rest", "message": "Fetched 100 active markets from Kalshi (DEMO mode)"}
+{"timestamp": "2025-11-11T14:26:25.128595+00:00Z", "level": "INFO", "logger_name": "kalshi.ingest", "message": "Cached 100 Kalshi markets"}
+{"timestamp": "2025-11-11T14:26:25.551274+00:00Z", "level": "WARNING", "logger_name": "kalshi.websocket", "message": "WebSocket auth header creation failed: BaseEventLoop.create_connection() got an unexpected keyword argument 'extra_headers', falling back to message auth"}
+{"timestamp": "2025-11-11T14:26:25.836285+00:00Z", "level": "ERROR", "logger_name": "kalshi.websocket", "message": "WebSocket connection failed: server rejected WebSocket connection: HTTP 401"}
+{"timestamp": "2025-11-11T14:26:28.276505+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Fetching active markets from https://gamma-api.polymarket.com/markets"}
+{"timestamp": "2025-11-11T14:26:28.710537+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshing 0 matched pairs"}
+{"timestamp": "2025-11-11T14:26:28.711535+00:00Z", "level": "INFO", "logger_name": "matcher", "message": "Refreshed pairs: 0 active, 0 inactive"}
+{"timestamp": "2025-11-11T14:26:28.711535+00:00Z", "level": "INFO", "logger_name": "arb_engine", "message": "Found 0 opportunities above threshold"}
+{"timestamp": "2025-11-11T14:26:28.971008+00:00Z", "level": "INFO", "logger_name": "polymarket.rest", "message": "Successfully fetched 20 active markets"}
+{"timestamp": "2025-11-11T14:26:28.972012+00:00Z", "level": "INFO", "logger_name": "polymarket.service", "message": "Market cache updated: 20 updated, 0 new"}

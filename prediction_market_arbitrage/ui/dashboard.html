@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Market Arbitrage Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .last-update {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 30px;
+            background: #f8f9fa;
+        }
+        
+        .card {
+            background: white;
+            padding: 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        
+        .card-title {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .card-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #333;
+        }
+        
+        .card-value.positive {
+            color: #10b981;
+        }
+        
+        .card-value.negative {
+            color: #ef4444;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        h2 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        
+        thead {
+            background: #f8f9fa;
+        }
+        
+        th {
+            padding: 16px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 13px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        td {
+            padding: 16px;
+            border-top: 1px solid #e5e7eb;
+            font-size: 14px;
+        }
+        
+        tr:hover {
+            background: #f9fafb;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .badge.success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .badge.warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        
+        .badge.danger {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .badge.allowlisted {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        
+        .edge-positive {
+            color: #10b981;
+            font-weight: 600;
+        }
+        
+        .edge-negative {
+            color: #ef4444;
+            font-weight: 600;
+        }
+        
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #5568d3;
+        }
+        
+        .btn-secondary {
+            background: #e5e7eb;
+            color: #374151;
+        }
+        
+        .btn-secondary:hover {
+            background: #d1d5db;
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .footer {
+            padding: 20px 30px;
+            background: #f8f9fa;
+            border-top: 1px solid #e5e7eb;
+            font-size: 13px;
+            color: #666;
+        }
+        
+        .config-summary {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        
+        .config-item {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .config-label {
+            font-weight: 600;
+        }
+        
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 16px 24px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+            display: none;
+            z-index: 1000;
+        }
+        
+        .toast.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+        
+        .market-title {
+            max-width: 300px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Prediction Market Arbitrage Dashboard</h1>
+            <div class="last-update">Last updated: <span id="last-update-time">Loading...</span></div>
+        </header>
+        
+        <div class="summary-cards">
+            <div class="card">
+                <div class="card-title">Total Realized PnL</div>
+                <div class="card-value" id="realized-pnl">$0.00</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Total Unrealized PnL</div>
+                <div class="card-value" id="unrealized-pnl">$0.00</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Open Positions</div>
+                <div class="card-value" id="open-positions">0</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Total Trades</div>
+                <div class="card-value" id="total-trades">0</div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <h2>Current Opportunities</h2>
+            <div id="opportunities-loading" class="loading">Loading opportunities...</div>
+            <table id="opportunities-table" style="display: none;">
+                <thead>
+                    <tr>
+                        <th>Market Pair</th>
+                        <th>Venues</th>
+                        <th>Prices</th>
+                        <th>Quantity</th>
+                        <th>Gross Edge</th>
+                        <th>Fees</th>
+                        <th>Net Edge</th>
+                        <th>Expected PnL</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="opportunities-tbody">
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="content">
+            <h2>Open Positions</h2>
+            <table id="positions-table" style="display: none;">
+                <thead>
+                    <tr>
+                        <th>Pair</th>
+                        <th>Entry Prices</th>
+                        <th>Quantity</th>
+                        <th>Unrealized PnL</th>
+                        <th>Time Held</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="positions-tbody">
+                </tbody>
+            </table>
+            <div id="positions-empty" style="text-align: center; padding: 40px; color: #666;">
+                No open positions
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="config-summary">
+                <div class="config-item">
+                    <span class="config-label">Edge Floor:</span>
+                    <span id="config-edge-floor">0.5¢</span>
+                </div>
+                <div class="config-item">
+                    <span class="config-label">Slippage Buffer:</span>
+                    <span id="config-slippage-buffer">2%</span>
+                </div>
+                <div class="config-item">
+                    <span class="config-label">Cool-down:</span>
+                    <span id="config-cooldown">60s</span>
+                </div>
+                <div class="config-item">
+                    <span class="config-label">Paper Trade Mode:</span>
+                    <span id="config-paper-trade">Yes</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="toast" id="toast">
+        <div id="toast-message"></div>
+    </div>
+    
+    <script>
+        let autoRefreshInterval = null;
+        
+        // Format currency
+        function formatCurrency(value) {
+            return new Intl.NumberFormat('en-US', {
+                style: 'currency',
+                currency: 'USD',
+                minimumFractionDigits: 2
+            }).format(value);
+        }
+        
+        // Format cents
+        function formatCents(value) {
+            return (value * 100).toFixed(2) + '¢';
+        }
+        
+        // Show toast notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Fetch and display portfolio summary
+        async function fetchPortfolioSummary() {
+            try {
+                const response = await fetch('/api/portfolio');
+                const data = await response.json();
+                
+                // Update summary cards
+                const realizedPnl = document.getElementById('realized-pnl');
+                realizedPnl.textContent = formatCurrency(data.total_realized_pnl || 0);
+                realizedPnl.className = 'card-value ' + (data.total_realized_pnl >= 0 ? 'positive' : 'negative');
+                
+                const unrealizedPnl = document.getElementById('unrealized-pnl');
+                unrealizedPnl.textContent = formatCurrency(data.total_unrealized_pnl || 0);
+                unrealizedPnl.className = 'card-value ' + (data.total_unrealized_pnl >= 0 ? 'positive' : 'negative');
+                
+                document.getElementById('open-positions').textContent = data.open_positions_count || 0;
+                document.getElementById('total-trades').textContent = data.total_trades_count || 0;
+            } catch (error) {
+                console.error('Error fetching portfolio summary:', error);
+            }
+        }
+        
+        // Fetch and display opportunities
+        async function fetchOpportunities() {
+            try {
+                const response = await fetch('/api/opportunities');
+                const opportunities = await response.json();
+                
+                const tbody = document.getElementById('opportunities-tbody');
+                const table = document.getElementById('opportunities-table');
+                const loading = document.getElementById('opportunities-loading');
+                
+                if (opportunities.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="9" style="text-align: center; padding: 40px; color: #666;">No opportunities found</td></tr>';
+                } else {
+                    tbody.innerHTML = opportunities.map(opp => {
+                        const netEdgeClass = opp.net_edge >= 0.01 ? 'success' : (opp.net_edge >= 0.005 ? 'warning' : 'danger');
+                        
+                        return `
+                            <tr>
+                                <td>
+                                    <div class="market-title" title="${opp.market_a_title}">${opp.market_a_title.substring(0, 40)}...</div>
+                                    <div class="market-title" title="${opp.market_b_title}">${opp.market_b_title.substring(0, 40)}...</div>
+                                    ${opp.is_allowlisted ? '<span class="badge allowlisted">Allowlisted</span>' : ''}
+                                </td>
+                                <td>
+                                    <div>${opp.venue_a} (${opp.venue_a_side})</div>
+                                    <div>${opp.venue_b} (${opp.venue_b_side})</div>
+                                </td>
+                                <td>
+                                    <div>${formatCurrency(opp.price_a)}</div>
+                                    <div>${formatCurrency(opp.price_b)}</div>
+                                </td>
+                                <td>${opp.quantity}</td>
+                                <td class="edge-positive">${formatCents(opp.gross_edge)}</td>
+                                <td>${formatCurrency(opp.fees)}</td>
+                                <td><span class="badge ${netEdgeClass}">${formatCents(opp.net_edge)}</span></td>
+                                <td class="edge-positive">${formatCurrency(opp.expected_pnl)}</td>
+                                <td>
+                                    <button class="btn btn-secondary" onclick="simulateExecution('${opp.pair_id}')">Simulate</button>
+                                    <button class="btn btn-primary" onclick="executeOpportunity('${opp.pair_id}')" disabled>Execute</button>
+                                </td>
+                            </tr>
+                        `;
+                    }).join('');
+                }
+                
+                loading.style.display = 'none';
+                table.style.display = 'table';
+                
+                // Update last update time
+                document.getElementById('last-update-time').textContent = new Date().toLocaleTimeString();
+            } catch (error) {
+                console.error('Error fetching opportunities:', error);
+            }
+        }
+        
+        // Fetch and display positions
+        async function fetchPositions() {
+            try {
+                const response = await fetch('/api/positions');
+                const positions = await response.json();
+                
+                const tbody = document.getElementById('positions-tbody');
+                const table = document.getElementById('positions-table');
+                const empty = document.getElementById('positions-empty');
+                
+                if (positions.length === 0) {
+                    table.style.display = 'none';
+                    empty.style.display = 'block';
+                } else {
+                    tbody.innerHTML = positions.map(pos => {
+                        const pnlClass = pos.unrealized_pnl >= 0 ? 'edge-positive' : 'edge-negative';
+                        
+                        return `
+                            <tr>
+                                <td>${pos.pair_id}</td>
+                                <td>${pos.entry_prices || 'N/A'}</td>
+                                <td>${pos.quantity || 0}</td>
+                                <td class="${pnlClass}">${formatCurrency(pos.unrealized_pnl || 0)}</td>
+                                <td>${pos.time_held || 'N/A'}</td>
+                                <td>
+                                    <button class="btn btn-secondary" onclick="unwindPosition('${pos.pair_id}')">Unwind</button>
+                                </td>
+                            </tr>
+                        `;
+                    }).join('');
+                    
+                    table.style.display = 'table';
+                    empty.style.display = 'none';
+                }
+            } catch (error) {
+                console.error('Error fetching positions:', error);
+            }
+        }
+        
+        // Simulate execution
+        function simulateExecution(pairId) {
+            showToast('Simulation would be executed for ' + pairId);
+        }
+        
+        // Execute opportunity
+        async function executeOpportunity(pairId) {
+            try {
+                const response = await fetch('/api/execute', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({pair_id: pairId})
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    showToast('Order executed successfully!');
+                    setTimeout(fetchOpportunities, 1000);
+                } else {
+                    showToast('Execution failed: ' + result.error);
+                }
+            } catch (error) {
+                showToast('Execution error: ' + error.message);
+            }
+        }
+        
+        // Unwind position
+        async function unwindPosition(pairId) {
+            try {
+                const response = await fetch(`/api/unwind/${pairId}`, {method: 'POST'});
+                const result = await response.json();
+                
+                if (result.success) {
+                    showToast('Position unwound successfully!');
+                    setTimeout(fetchPositions, 1000);
+                } else {
+                    showToast('Unwind failed: ' + result.error);
+                }
+            } catch (error) {
+                showToast('Unwind error: ' + error.message);
+            }
+        }
+        
+        // Initialize
+        async function initialize() {
+            await fetchPortfolioSummary();
+            await fetchOpportunities();
+            await fetchPositions();
+            
+            // Auto-refresh every 5 seconds
+            autoRefreshInterval = setInterval(async () => {
+                await fetchPortfolioSummary();
+                await fetchOpportunities();
+                await fetchPositions();
+            }, 5000);
+        }
+        
+        // Start
+        initialize();
+    </script>
+</body>
+</html>
+

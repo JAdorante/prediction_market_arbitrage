@@ -1,0 +1,79 @@
+# Runtime configuration for Prediction Market Arbitrage System
+
+thresholds:
+  # Minimum real edge in cents per contract to execute trades
+  edge_floor: 0.5
+  # Expected slippage percentage for paper trading simulation (0.02 = 2%)
+  slippage_buffer: 0.02
+  # Minimum realized P&L in USD to trigger convergence unwind
+  take_profit_threshold: 5.0
+  # Price convergence tolerance in cents
+  convergence_epsilon: 0.01
+
+rate_limiting:
+  # Seconds between API calls to avoid rate limits
+  api_request_delay: 0.5
+  # Seconds between market/orderbook snapshots
+  market_poll_interval: 5
+  # Seconds to wait before re-trading the same market
+  cool_down_per_market: 60
+  # Maximum requests per second
+  max_requests_per_second: 10
+
+matching:
+  # Minimum cosine similarity for market pairing
+  similarity_threshold: 0.70
+  # Sentence transformer model name
+  embedding_model: "all-MiniLM-L6-v2"
+  # Path to human-curated market allowlist JSON
+  allowlist_path: "data/allowlist.json"
+  # Maximum pairs per market to avoid over-pairing
+  max_pairs_per_market: 3
+  # Enforce same resolution source match
+  require_resolution_source_match: false
+  # Maximum resolution time difference in days (default 30)
+  max_resolution_time_diff_days: 30
+  # Timeout for embedding model load (optional)
+  embedding_model_timeout: 60
+
+execution:
+  # Maximum contracts per trade
+  max_position_size: 100
+  # Seconds to wait for both legs before canceling
+  atomic_execution_timeout: 10
+  # Enable paper trading mode (safer for testing)
+  paper_trade_mode: true
+  # Automatically execute top opportunity
+  auto_execute_top_opportunity: false
+  # Maximum retries for failed orders
+  max_retries: 3
+
+storage:
+  # SQLite database file path
+  database_path: "data/arbitrage.db"
+  # Directory for JSON log files
+  log_directory: "logs/"
+
+fees:
+  # Path to Kalshi fee table JSON/CSV
+  kalshi_fee_table_path: "data/kalshi_fees.json"
+  # Estimated gas cost in USD for Polymarket trades
+  polymarket_gas_estimate: 0.5
+
+web_server:
+  # Host to bind web server to
+  host: "0.0.0.0"
+  # Port for web dashboard and API
+  port: 8080
+  # Enable CORS for local development
+  enable_cors: true
+
+monitoring:
+  # Seconds between convergence checks
+  convergence_check_interval: 10
+  # Alert threshold for large slippage (5%)
+  alert_on_large_slippage_threshold: 0.05
+  # Alert threshold for negative PnL ($10)
+  alert_on_negative_pnl_threshold: -10.0
+
+

@@ -1,0 +1,23 @@
+# Polymarket CLOB API Configuration
+# Copy this file to .env and fill in your credentials
+# Get your private key from your Ethereum wallet (MetaMask, etc.)
+# The py-clob-client will derive the API credentials from this
+
+POLYMARKET_PRIVATE_KEY=your_ethereum_private_key_here
+POLYMARKET_CHAIN_ID=137  # 137 for Polygon mainnet, 80002 for Amoy testnet
+
+# Optional: Specify API host (defaults to production)
+# POLYMARKET_HOST=https://clob.polymarket.com
+
+# Kalshi API Configuration
+KALSHI_API_KEY=your_kalshi_api_key_here
+KALSHI_API_SECRET=your_kalshi_private_key_pem_format
+KALSHI_DEMO_MODE=true  # Set to false for live trading
+
+# Database Configuration (optional overrides)
+# DATABASE_PATH=data/arbitrage.db
+
+# Logging Level (optional)
+# LOG_LEVEL=INFO
+
+

@@ -1,0 +1,83 @@
+{
+  "_comment": "Human-curated high-value market categories and keywords. Update as events evolve.",
+  "macro": {
+    "_comment": "Macro indicators and central bank policy",
+    "keywords": [
+      "CPI",
+      "inflation",
+      "CPI YoY",
+      "CPI MoM",
+      "PCE",
+      "GDP",
+      "unemployment",
+      "nonfarm payrolls",
+      "jobs report",
+      "Fed rate",
+      "FOMC",
+      "rate hike",
+      "rate cut",
+      "recession"
+    ]
+  },
+  "earnings": {
+    "_comment": "Corporate earnings and guidance",
+    "keywords": [
+      "earnings",
+      "EPS",
+      "revenue",
+      "guidance",
+      "AAPL",
+      "MSFT",
+      "GOOGL",
+      "AMZN",
+      "NVDA",
+      "META",
+      "TSLA",
+      "NFLX",
+      "CRM",
+      "AMD",
+      "ORCL"
+    ]
+  },
+  "sports": {
+    "_comment": "Major sports championships and events",
+    "keywords": [
+      "Super Bowl",
+      "World Series",
+      "NBA Finals",
+      "Stanley Cup",
+      "World Cup",
+      "UEFA",
+      "Wimbledon",
+      "US Open",
+      "Masters",
+      "Tour de France",
+      "Olympics",
+      "Copa America",
+      "Euro Championship",
+      "NCAA"
+    ]
+  },
+  "elections": {
+    "_comment": "US and international elections",
+    "keywords": [
+      "president",
+      "presidential",
+      "senate",
+      "house",
+      "governor",
+      "election",
+      "primary",
+      "runoff",
+      "incumbent",
+      "swing state",
+      "Trump",
+      "Biden",
+      "Harris",
+      "Sunak",
+      "Starmer"
+    ]
+  }
+}
+
+
