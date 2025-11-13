@@ -12,6 +12,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import List, Dict, Optional, Set, Tuple
 import numpy as np
+from difflib import SequenceMatcher
 
 from sentence_transformers import SentenceTransformer
 
@@ -50,6 +51,16 @@ class MarketMatcher:
         # Embedding cache
         self._embedding_cache: Dict[str, np.ndarray] = {}
         
+        # Contradiction detection patterns
+        self.contradiction_patterns = self._init_contradiction_patterns()
+
+        # Inverted market patterns
+        self.inverted_patterns = [
+            r'\bnot\b', r'\bwon\'?t\b', r'\bwill not\b', r'\bfail to\b',
+            r'\blose\b', r'\blosing\b', r'\bdefeat\b', r'\bbelow\b',
+            r'\bunder\b', r'\bless than\b', r'\bmiss\b'
+        ]
+
         self.logger.info(
             f"Matcher initialized (threshold: {self.similarity_threshold}, "
             f"allowlist categories: {len(self.allowlist)}, "
@@ -119,6 +130,225 @@ class MarketMatcher:
             self.logger.error(f"Failed to load allowlist: {e}")
             return {}
     
+    def _init_contradiction_patterns(self) -> List[Tuple[Set[str], Set[str]]]:
+        """
+        Initialize patterns for detecting contradictory markets.
+
+        Returns:
+            List of tuples containing opposing keyword sets
+        """
+        return [
+            # Winner/loser patterns
+            ({'win', 'wins', 'winner', 'victory'}, {'lose', 'loses', 'loser', 'defeat'}),
+            # Positive/negative outcomes
+            ({'beat', 'exceed', 'above', 'over', 'higher'}, {'miss', 'below', 'under', 'lower'}),
+            # Direction patterns
+            ({'increase', 'rise', 'growth', 'up'}, {'decrease', 'fall', 'decline', 'down'}),
+            # Candidate-specific (elections)
+            ({'trump', 'republican'}, {'harris', 'biden', 'democrat'}),
+            # Yes/no explicit
+            ({'yes', 'will'}, {'no', 'not', 'won\'t', 'will not'}),
+        ]
+
+    def _fuzzy_match(self, str1: str, str2: str, threshold: float = 0.6) -> bool:
+        """
+        Check if two strings match using fuzzy string matching.
+
+        Args:
+            str1: First string
+            str2: Second string
+            threshold: Similarity threshold (0 to 1)
+
+        Returns:
+            True if strings are similar enough
+        """
+        if not str1 or not str2:
+            return False
+
+        # Normalize
+        s1 = str1.lower().strip()
+        s2 = str2.lower().strip()
+
+        # Exact match
+        if s1 == s2:
+            return True
+
+        # Check if one contains the other
+        if s1 in s2 or s2 in s1:
+            return True
+
+        # Fuzzy similarity
+        similarity = SequenceMatcher(None, s1, s2).ratio()
+        return similarity >= threshold
+
+    def _detect_contradiction(self, market_a: Market, market_b: Market) -> bool:
+        """
+        Detect if two markets have contradictory outcomes.
+
+        Args:
+            market_a: First market
+            market_b: Second market
+
+        Returns:
+            True if markets appear to contradict each other
+        """
+        # Canonicalize titles
+        title_a = self.canonicalize_title(market_a.title)
+        title_b = self.canonicalize_title(market_b.title)
+
+        # Extract words
+        words_a = set(title_a.split())
+        words_b = set(title_b.split())
+
+        # Check each contradiction pattern
+        for positive_set, negative_set in self.contradiction_patterns:
+            has_positive_a = bool(words_a & positive_set)
+            has_negative_a = bool(words_a & negative_set)
+            has_positive_b = bool(words_b & positive_set)
+            has_negative_b = bool(words_b & negative_set)
+
+            # If one market has positive and other has negative from same pattern
+            if (has_positive_a and has_negative_b) or (has_negative_a and has_positive_b):
+                # Check if rest of the titles are similar (same event, different outcome)
+                # Remove pattern words and compare
+                filtered_a = words_a - positive_set - negative_set
+                filtered_b = words_b - positive_set - negative_set
+
+                # If significant overlap in remaining words, likely contradiction
+                overlap = filtered_a & filtered_b
+                if len(overlap) >= 2:  # At least 2 common words
+                    self.logger.debug(
+                        f"Detected contradiction: '{market_a.title[:40]}...' vs "
+                        f"'{market_b.title[:40]}...' (pattern: {positive_set} vs {negative_set})"
+                    )
+                    return True
+
+        return False
+
+    def _detect_inverted_market(self, market: Market) -> bool:
+        """
+        Detect if a market represents an inverted/negative outcome.
+
+        Args:
+            market: Market to check
+
+        Returns:
+            True if market appears to be inverted (e.g., "Will NOT happen")
+        """
+        title_lower = market.title.lower()
+
+        for pattern in self.inverted_patterns:
+            if re.search(pattern, title_lower):
+                return True
+
+        return False
+
+    def _compute_match_confidence(
+        self,
+        market_a: Market,
+        market_b: Market,
+        similarity: float,
+        is_allowlisted: bool
+    ) -> float:
+        """
+        Compute overall match confidence score based on multiple factors.
+
+        Args:
+            market_a: First market
+            market_b: Second market
+            similarity: Embedding similarity score
+            is_allowlisted: Whether pair is in allowlist
+
+        Returns:
+            Confidence score (0 to 1)
+        """
+        confidence = similarity
+
+        # Boost for allowlist
+        if is_allowlisted:
+            confidence = min(1.0, confidence * 1.1)
+
+        # Boost for similar resolution times
+        if market_a.resolution_time and market_b.resolution_time:
+            time_diff_days = abs((market_a.resolution_time - market_b.resolution_time).total_seconds()) / 86400
+            if time_diff_days < 1:
+                confidence = min(1.0, confidence * 1.05)
+            elif time_diff_days > 7:
+                confidence = confidence * 0.95
+
+        # Boost for matching resolution sources
+        if market_a.resolution_source and market_b.resolution_source:
+            if self._fuzzy_match(market_a.resolution_source, market_b.resolution_source, threshold=0.7):
+                confidence = min(1.0, confidence * 1.08)
+
+        # Penalize inverted markets (requires special handling)
+        inverted_a = self._detect_inverted_market(market_a)
+        inverted_b = self._detect_inverted_market(market_b)
+        if inverted_a != inverted_b:  # One inverted, one not
+            confidence = confidence * 0.85
+            self.logger.debug(
+                f"Inverted market detected: {market_a.title[:40] if inverted_a else market_b.title[:40]}..."
+            )
+
+        return float(confidence)
+
+    def _explain_match(
+        self,
+        market_a: Market,
+        market_b: Market,
+        similarity: float,
+        is_allowlisted: bool
+    ) -> Dict[str, any]:
+        """
+        Generate explanation for why two markets were matched.
+
+        Args:
+            market_a: First market
+            market_b: Second market
+            similarity: Similarity score
+            is_allowlisted: Whether pair is allowlisted
+
+        Returns:
+            Dictionary with explanation details
+        """
+        explanation = {
+            'similarity_score': similarity,
+            'is_allowlisted': is_allowlisted,
+            'matching_keywords': [],
+            'resolution_source_match': False,
+            'resolution_time_diff_days': None,
+            'inverted_markets': []
+        }
+
+        # Find matching keywords
+        words_a = set(self.canonicalize_title(market_a.title).split())
+        words_b = set(self.canonicalize_title(market_b.title).split())
+        matching_keywords = words_a & words_b
+        # Filter out common words
+        stopwords = {'will', 'the', 'a', 'an', 'of', 'in', 'on', 'at', 'to', 'for', 'by', 'with', 'and', 'or', 'be'}
+        explanation['matching_keywords'] = list(matching_keywords - stopwords)
+
+        # Resolution source
+        if market_a.resolution_source and market_b.resolution_source:
+            explanation['resolution_source_match'] = self._fuzzy_match(
+                market_a.resolution_source,
+                market_b.resolution_source,
+                threshold=0.7
+            )
+
+        # Resolution time
+        if market_a.resolution_time and market_b.resolution_time:
+            diff = abs((market_a.resolution_time - market_b.resolution_time).total_seconds()) / 86400
+            explanation['resolution_time_diff_days'] = round(diff, 1)
+
+        # Inverted markets
+        if self._detect_inverted_market(market_a):
+            explanation['inverted_markets'].append('market_a')
+        if self._detect_inverted_market(market_b):
+            explanation['inverted_markets'].append('market_b')
+
+        return explanation
+
     def canonicalize_title(self, title: str) -> str:
         """
         Normalize market title for better matching.
@@ -198,34 +428,28 @@ class MarketMatcher:
     ) -> bool:
         """
         Check if two markets have compatible resolution criteria.
-        
+
         Args:
             market_a: First market
             market_b: Second market
-            
+
         Returns:
             True if compatible
         """
-        # Check resolution source match
+        # Check resolution source match with improved fuzzy matching
         if self.require_resolution_source_match:
             if market_a.resolution_source and market_b.resolution_source:
-                # Normalize resolution sources for comparison
-                source_a = market_a.resolution_source.lower()
-                source_b = market_b.resolution_source.lower()
-                
-                # Exact match or overlap in keywords
-                if source_a != source_b:
-                    # Check for keyword overlap
-                    keywords_a = set(source_a.split())
-                    keywords_b = set(source_b.split())
-                    overlap = keywords_a & keywords_b
-                    
-                    if not overlap:
-                        self.logger.debug(
-                            f"Filtered pair due to resolution source mismatch: "
-                            f"'{source_a}' vs '{source_b}'"
-                        )
-                        return False
+                # Use fuzzy matching for resolution sources
+                if not self._fuzzy_match(
+                    market_a.resolution_source,
+                    market_b.resolution_source,
+                    threshold=0.6
+                ):
+                    self.logger.debug(
+                        f"Filtered pair due to resolution source mismatch: "
+                        f"'{market_a.resolution_source}' vs '{market_b.resolution_source}'"
+                    )
+                    return False
         
         # Check resolution time compatibility (must overlap or be within reasonable window)
         if market_a.resolution_time and market_b.resolution_time:
@@ -245,52 +469,77 @@ class MarketMatcher:
     
     def _is_allowlisted(self, market: Market) -> bool:
         """
-        Check if market matches any allowlist category.
-        
+        Check if market matches any allowlist category using fuzzy matching.
+
         Args:
             market: Market to check
-            
+
         Returns:
             True if market matches allowlist
         """
         if not self.allowlist:
             return False
-        
+
         # Canonicalize title for matching
         title_lower = market.title.lower()
         desc_lower = market.description.lower() if market.description else ""
-        
+        combined_text = f"{title_lower} {desc_lower}"
+
         # Check each category
         for category, keywords in self.allowlist.items():
             for keyword in keywords:
+                # Exact substring match (fast path)
                 if keyword in title_lower or keyword in desc_lower:
                     return True
-        
+
+                # Fuzzy match for multi-word keywords
+                if ' ' in keyword:
+                    # For phrases, use fuzzy matching
+                    if self._fuzzy_match(keyword, combined_text, threshold=0.75):
+                        self.logger.debug(
+                            f"Fuzzy allowlist match: '{keyword}' in '{market.title[:40]}...'"
+                        )
+                        return True
+
         return False
     
     def _create_outcome_mapping(self, market_a: Market, market_b: Market) -> OutcomeMapping:
         """
         Create outcome mapping between two binary markets.
-        
-        For standard binary markets: YES -> YES, NO -> NO
-        
+
+        Handles both standard and inverted markets:
+        - Standard: YES -> YES, NO -> NO
+        - Inverted (one market has NOT): YES -> NO, NO -> YES
+
         Args:
             market_a: First market
             market_b: Second market
-            
+
         Returns:
             OutcomeMapping object
         """
-        # For now, simple direct mapping for binary markets
-        # Future: could handle inverted markets or multi-outcome
-        
         if not market_a.is_binary or not market_b.is_binary:
             raise ValueError("Only binary markets supported for matching")
-        
+
+        # Detect if markets are inverted
+        inverted_a = self._detect_inverted_market(market_a)
+        inverted_b = self._detect_inverted_market(market_b)
+
+        # If one is inverted and the other isn't, flip the mapping
+        if inverted_a != inverted_b:
+            self.logger.info(
+                f"Creating inverted outcome mapping: "
+                f"'{market_a.title[:40]}...' vs '{market_b.title[:40]}...'"
+            )
+            mapping = {"YES": "NO", "NO": "YES"}
+        else:
+            # Standard mapping
+            mapping = {"YES": "YES", "NO": "NO"}
+
         return OutcomeMapping(
             market_a_outcomes=market_a.outcomes,
             market_b_outcomes=market_b.outcomes,
-            mapping={"YES": "YES", "NO": "NO"}
+            mapping=mapping
         )
     
     def match_markets(
@@ -378,6 +627,14 @@ class MarketMatcher:
             
             # Filter and create pairs
             for k_market, similarity in candidates[:self.max_pairs_per_market]:
+                # Check for contradictions (CRITICAL: prevents matching opposing outcomes)
+                if self._detect_contradiction(pm_market, k_market):
+                    self.logger.warning(
+                        f"Filtered contradictory pair: "
+                        f"'{pm_market.title[:40]}...' vs '{k_market.title[:40]}...'"
+                    )
+                    continue
+
                 # Check resolution compatibility
                 if not self._check_resolution_compatibility(pm_market, k_market):
                     self.logger.debug(
@@ -385,22 +642,27 @@ class MarketMatcher:
                         f"{pm_market.title[:30]}... vs {k_market.title[:30]}..."
                     )
                     continue
-                
+
                 # Create outcome mapping
                 try:
                     outcome_mapping = self._create_outcome_mapping(pm_market, k_market)
                 except ValueError as e:
                     self.logger.warning(f"Failed to create outcome mapping: {e}")
                     continue
-                
+
                 # Check if allowlisted
                 is_allowlisted = self._is_allowlisted(pm_market) or self._is_allowlisted(k_market)
-                
-                # Boost score if allowlisted
-                adjusted_similarity = similarity
-                if is_allowlisted:
-                    adjusted_similarity = min(1.0, similarity * 1.1)
-                
+
+                # Compute confidence score (replaces simple similarity boost)
+                confidence_score = self._compute_match_confidence(
+                    pm_market, k_market, similarity, is_allowlisted
+                )
+
+                # Generate match explanation
+                explanation = self._explain_match(
+                    pm_market, k_market, similarity, is_allowlisted
+                )
+
                 # Create matched pair with schema fields
                 pair_id = f"{pm_market.id}_{k_market.id}"
                 pair = MatchedPair(
@@ -411,29 +673,49 @@ class MarketMatcher:
                     venue_b="kalshi",
                     title_a=pm_market.title,
                     title_b=k_market.title,
-                    similarity_score=adjusted_similarity,
+                    similarity_score=confidence_score,  # Use confidence instead of raw similarity
                     resolution_source=pm_market.resolution_source or "Unknown",
                     resolution_time=pm_market.resolution_time,
-                    outcome_mapping=outcome_mapping.mapping,  # Use plain dict from OutcomeMapping
+                    outcome_mapping=outcome_mapping.mapping,
                     is_active=True,
-                    is_allowlisted=is_allowlisted
+                    is_allowlisted=is_allowlisted,
+                    metadata={
+                        'raw_similarity': float(similarity),
+                        'confidence_score': float(confidence_score),
+                        'explanation': explanation
+                    }
                 )
-                
+
                 # Attach full Market objects as dynamic attributes for downstream code
                 pair.market_a = pm_market
                 pair.market_b = k_market
-                
+
                 matched_pairs.append(pair)
                 pm_match_counts[pm_market.id] = pm_match_counts.get(pm_market.id, 0) + 1
-                
+
+                # Enhanced logging with explanation
                 self.logger.debug(
                     f"Matched: [{pm_market.title[:40]}...] <-> [{k_market.title[:40]}...] "
-                    f"(similarity: {similarity:.3f}, allowlisted: {is_allowlisted})"
+                    f"(raw_sim: {similarity:.3f}, confidence: {confidence_score:.3f}, "
+                    f"allowlisted: {is_allowlisted}, keywords: {explanation['matching_keywords'][:3]})"
                 )
         
+        # Calculate statistics
+        allowlisted_count = sum(1 for p in matched_pairs if p.is_allowlisted)
+        inverted_count = sum(
+            1 for p in matched_pairs
+            if p.metadata.get('explanation', {}).get('inverted_markets', [])
+        )
+        avg_confidence = (
+            sum(p.similarity_score for p in matched_pairs) / len(matched_pairs)
+            if matched_pairs else 0
+        )
+
         self.logger.info(
-            f"Created {len(matched_pairs)} matched pairs "
-            f"({sum(1 for p in matched_pairs if p.is_allowlisted)} allowlisted)"
+            f"Created {len(matched_pairs)} matched pairs: "
+            f"{allowlisted_count} allowlisted, "
+            f"{inverted_count} with inverted markets, "
+            f"avg confidence: {avg_confidence:.3f}"
         )
         
         # If zero pairs, log actionable hints
