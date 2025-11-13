@@ -523,54 +523,87 @@ class KalshiWebSocketClient:
                 from base64 import b64encode
                 signature_b64 = b64encode(signature).decode()
                 
-                # Connect with auth headers
-                extra_headers = {
+                # Connect with auth headers using additional_headers (compatible with websockets library)
+                auth_headers = {
                     "KALSHI-ACCESS-KEY": self.api_key,
                     "KALSHI-ACCESS-TIMESTAMP": str(timestamp),
                     "KALSHI-ACCESS-SIGNATURE": signature_b64
                 }
-                
-                self.websocket = await websockets.connect(
-                    self.ws_url,
-                    extra_headers=extra_headers,
-                    ping_interval=20,
-                    ping_timeout=10
-                )
-                
-                self.logger.info("WebSocket connected with auth headers")
-                self._running = True
-                return True
-                
-            except Exception as auth_error:
-                self.logger.warning(f"WebSocket auth header creation failed: {auth_error}, falling back to message auth")
-                
-                # Fallback: connect without headers, send auth message
-                self.websocket = await websockets.connect(
-                    self.ws_url,
-                    ping_interval=20,
-                    ping_timeout=10
-                )
-                
-                # Send authentication message
-                auth_message = {
-                    "cmd": "authenticate",
-                    "params": {
-                        "api_key": self.api_key,
-                        "timestamp": timestamp
-                    }
-                }
-                await self.websocket.send(json.dumps(auth_message))
-                
-                # Wait for auth response
-                response = await asyncio.wait_for(self.websocket.recv(), timeout=5.0)
-                response_data = json.loads(response)
-                
-                if response_data.get("type") == "authenticated" or response_data.get("msg") == "authenticated":
-                    self.logger.info("WebSocket authenticated successfully")
+
+                # Try with additional_headers parameter (websockets library compatible)
+                try:
+                    self.websocket = await websockets.connect(
+                        self.ws_url,
+                        additional_headers=auth_headers,
+                        ping_interval=20,
+                        ping_timeout=10
+                    )
+
+                    self.logger.info("WebSocket connected with auth headers")
                     self._running = True
                     return True
-                else:
-                    self.logger.error(f"WebSocket auth failed: {response_data}")
+
+                except TypeError:
+                    # If additional_headers not supported, try extra_headers
+                    self.websocket = await websockets.connect(
+                        self.ws_url,
+                        extra_headers=auth_headers,
+                        ping_interval=20,
+                        ping_timeout=10
+                    )
+
+                    self.logger.info("WebSocket connected with auth headers")
+                    self._running = True
+                    return True
+
+            except Exception as auth_error:
+                self.logger.warning(f"WebSocket auth header creation failed: {auth_error}, falling back to message auth")
+
+                # Fallback: connect without headers, send auth message with signature
+                try:
+                    self.websocket = await websockets.connect(
+                        self.ws_url,
+                        ping_interval=20,
+                        ping_timeout=10
+                    )
+
+                    # Generate fresh timestamp and signature for message auth
+                    msg_timestamp = int(time.time() * 1000)
+                    msg_signature = private_key.sign(
+                        f"{msg_timestamp}{self.api_key}".encode(),
+                        padding.PSS(
+                            mgf=padding.MGF1(hashes.SHA256()),
+                            salt_length=padding.PSS.MAX_LENGTH
+                        ),
+                        hashes.SHA256()
+                    )
+                    msg_signature_b64 = b64encode(msg_signature).decode()
+
+                    # Send authentication message with signature
+                    auth_message = {
+                        "cmd": "authenticate",
+                        "params": {
+                            "api_key": self.api_key,
+                            "timestamp": msg_timestamp,
+                            "signature": msg_signature_b64
+                        }
+                    }
+                    await self.websocket.send(json.dumps(auth_message))
+
+                    # Wait for auth response
+                    response = await asyncio.wait_for(self.websocket.recv(), timeout=5.0)
+                    response_data = json.loads(response)
+
+                    if response_data.get("type") == "authenticated" or response_data.get("msg") == "authenticated":
+                        self.logger.info("WebSocket authenticated successfully via message auth")
+                        self._running = True
+                        return True
+                    else:
+                        self.logger.error(f"WebSocket auth failed: {response_data}")
+                        return False
+
+                except Exception as fallback_error:
+                    self.logger.error(f"Fallback message auth failed: {fallback_error}")
                     return False
         
         except Exception as e:
